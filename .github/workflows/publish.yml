@@ -1,0 +1,40 @@
+name: Publish
+
+# Runs only by hand, as the last check before a release. It creates nothing: when it passes, create the
+# GitHub release with the plain version, for example 1.0.0, as its tag. JitPack builds the package from
+# that tag the first time somebody asks for it.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type the version you are releasing (it must match the package version and the changelog)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: The version matches the package and the changelog
+        env:
+          VERSION: ${{ inputs.confirm }}
+        run: |
+          test "$(./mvnw -q help:evaluate -Dexpression=project.version -DforceStdout)" = "$VERSION"
+          grep -q "^## $VERSION " CHANGELOG.md
+      - name: The tag does not exist yet
+        env:
+          VERSION: ${{ inputs.confirm }}
+        run: |
+          git fetch --tags --quiet
+          if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
+            echo "The tag $VERSION exists already."
+            exit 1
+          fi
+      - run: ./mvnw -B verify

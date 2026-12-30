@@ -1,0 +1,7 @@
+# JitPack builds this package from a tag. It uses Java 8 unless told otherwise, and the build needs 21
+# (the code is compiled for Java 11). The tests run in the release workflow, not here.
+before_install:
+  - sdk install java 21-open
+  - sdk use java 21-open
+install:
+  - sh ./mvnw -B -ntp -DskipTests install
