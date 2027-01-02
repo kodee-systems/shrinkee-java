@@ -25,7 +25,7 @@ import java.util.concurrent.ExecutionException;
  */
 public final class ShrinkeeClient {
     /** The version of this SDK. */
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.1";
     /** The address of the API. */
     public static final String DEFAULT_BASE_URL = "https://api.shrinkee.com";
 

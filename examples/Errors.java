@@ -10,7 +10,7 @@ public class Errors {
             client.optimize(Path.of("photo.jpg"));
         } catch (ShrinkeeApiException error) {
             if (error.getStatus() == 402) {
-                System.err.println("Check the API plan and the card: https://shrinkee.com/dashboard/billing");
+                System.err.println("API billing or a card is needed: https://shrinkee.com/dashboard/billing");
             } else {
                 System.err.printf("%d %s: %s (request %s)%n",
                         error.getStatus(), error.getCode(), error.getMessage(), error.getRequestId().orElse("none"));
